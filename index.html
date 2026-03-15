@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UXD Exam Prep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">UX</div>
+        <div>
+          <h1>UXD Exam Prep</h1>
+          <p>Belajar, latihan, dan simulasi ujian</p>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="materials">Materi</button>
+        <button class="nav-btn" data-section="mcq">Latihan Pilihan Ganda</button>
+        <button class="nav-btn" data-section="essay">Latihan Essay</button>
+        <button class="nav-btn" data-section="exam">Simulasi Ujian</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="secondary-btn full-width">🌙 Dark mode</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Pantau progres belajar Anda.</p>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardSection">
+        <div class="dashboard-grid">
+          <article class="card stat-card">
+            <h3>Materi dibuka</h3>
+            <p class="stat-value" id="materialsOpenedStat">0</p>
+            <span>dari 7 week</span>
+          </article>
+          <article class="card stat-card">
+            <h3>Skor MCQ terbaik</h3>
+            <p class="stat-value" id="bestMcqStat">0%</p>
+            <span>latihan pilihan ganda</span>
+          </article>
+          <article class="card stat-card">
+            <h3>Essay dilatih</h3>
+            <p class="stat-value" id="essayPracticedStat">0</p>
+            <span>jawaban telah ditulis</span>
+          </article>
+          <article class="card stat-card">
+            <h3>Simulasi terakhir</h3>
+            <p class="stat-value" id="lastExamStat">Belum ada</p>
+            <span>hasil mode ujian</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid lower-grid">
+          <article class="card">
+            <h3>Mulai cepat</h3>
+            <div class="quick-actions">
+              <button class="primary-btn" data-jump="materials">Buka materi</button>
+              <button class="secondary-btn" data-jump="mcq">Latihan MCQ</button>
+              <button class="secondary-btn" data-jump="essay">Latihan Essay</button>
+              <button class="secondary-btn" data-jump="exam">Mode ujian</button>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Tips pakai website</h3>
+            <ul class="tips-list">
+              <li>Baca ringkasan materi per week dulu.</li>
+              <li>Kerjakan MCQ untuk cek pemahaman cepat.</li>
+              <li>Latihan essay untuk membiasakan jawaban runtut.</li>
+              <li>Gunakan mode ujian setelah belajar agar terasa realistis.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="materialsSection">
+        <div class="card">
+          <div class="section-header-row">
+            <div>
+              <h3>Materi Week 1–7</h3>
+              <p>Pilih week untuk melihat ringkasan, definisi ahli, diagram, dan poin essay.</p>
+            </div>
+            <div id="materialWeekTabs" class="week-tabs"></div>
+          </div>
+          <div id="materialContent"></div>
+        </div>
+      </section>
+
+      <section class="page" id="mcqSection">
+        <div class="card controls-card">
+          <div class="filter-row">
+            <label>
+              Week
+              <select id="mcqWeekFilter"></select>
+            </label>
+            <button class="secondary-btn" id="shuffleMcqBtn">Acak soal</button>
+            <button class="secondary-btn" id="resetMcqBtn">Reset sesi</button>
+          </div>
+          <div class="progress-wrapper">
+            <div class="progress-label-row">
+              <span id="mcqProgressLabel">Soal 1 / 1</span>
+              <span id="mcqScoreLabel">Skor: 0</span>
+            </div>
+            <div class="progress-bar"><div id="mcqProgressBar"></div></div>
+          </div>
+        </div>
+
+        <div class="card question-card">
+          <div id="mcqContainer"></div>
+        </div>
+      </section>
+
+      <section class="page" id="essaySection">
+        <div class="card controls-card">
+          <div class="filter-row">
+            <label>
+              Week
+              <select id="essayWeekFilter"></select>
+            </label>
+            <button class="secondary-btn" id="resetEssayBtn">Reset sesi essay</button>
+          </div>
+          <div class="progress-wrapper">
+            <div class="progress-label-row">
+              <span id="essayProgressLabel">Soal 1 / 1</span>
+            </div>
+            <div class="progress-bar"><div id="essayProgressBar"></div></div>
+          </div>
+        </div>
+
+        <div class="card question-card">
+          <div id="essayContainer"></div>
+        </div>
+      </section>
+
+      <section class="page" id="examSection">
+        <div id="examStartView" class="card exam-start-card">
+          <h3>Simulasi Ujian</h3>
+          <p>Mode ini dibuat lebih fokus seperti ujian. Gunakan jumlah soal besar untuk simulasi penuh. Pembahasan baru muncul setelah Anda menekan submit akhir.</p>
+          <div class="exam-settings-grid">
+            <label>
+              Durasi (menit)
+              <input id="examDurationInput" type="number" min="5" max="180" value="60" />
+            </label>
+            <label>
+              Jumlah MCQ
+              <input id="examMcqCountInput" type="number" min="1" max="60" value="20" />
+            </label>
+            <label>
+              Jumlah Essay
+              <input id="examEssayCountInput" type="number" min="1" max="24" value="6" />
+            </label>
+          </div>
+          <button id="startExamBtn" class="primary-btn">Mulai simulasi ujian</button>
+        </div>
+
+        <div id="examRunningView" class="exam-layout hidden">
+          <aside class="exam-sidebar card">
+            <div class="exam-timer-block">
+              <p>Waktu tersisa</p>
+              <h3 id="examTimer">25:00</h3>
+            </div>
+            <div>
+              <h4>Nomor soal</h4>
+              <div id="examQuestionMap" class="question-map"></div>
+            </div>
+            <div class="legend">
+              <span><i class="dot unanswered"></i> Belum dijawab</span>
+              <span><i class="dot current"></i> Sedang dibuka</span>
+              <span><i class="dot answered"></i> Sudah dijawab</span>
+            </div>
+            <button id="submitExamBtn" class="danger-btn">Submit ujian</button>
+          </aside>
+
+          <div class="exam-main card">
+            <div id="examQuestionContainer"></div>
+          </div>
+        </div>
+
+        <div id="examResultView" class="card hidden">
+          <h3>Hasil Simulasi Ujian</h3>
+          <div class="dashboard-grid">
+            <article class="stat-card compact">
+              <h4>Nilai MCQ</h4>
+              <p class="stat-value" id="examResultScore">0%</p>
+            </article>
+            <article class="stat-card compact">
+              <h4>Jawaban benar</h4>
+              <p class="stat-value" id="examResultCorrect">0</p>
+            </article>
+            <article class="stat-card compact">
+              <h4>Jawaban salah</h4>
+              <p class="stat-value" id="examResultWrong">0</p>
+            </article>
+          </div>
+          <div id="examResultDetails"></div>
+          <div class="result-actions">
+            <button id="restartExamBtn" class="secondary-btn">Ulangi simulasi</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
